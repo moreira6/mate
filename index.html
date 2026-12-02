@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f8ff">
+<title>Missão Multiplicação | 3º ano</title>
+<style>
+:root{--ink:#26334a;--muted:#65738b;--blue:#4b83e6;--blue2:#eaf1ff;--yellow:#ffd76a;--green:#2eaa76;--red:#dc6262;--paper:#fff;--line:#e5ebf4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family: "Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#f3f8ff,#fff9e9);padding:22px}
+button,input{font:inherit}
+button{cursor:pointer}
+.shell{max-width:920px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.15rem}
+.logo{width:48px;height:48px;border-radius:15px;background:#fff;display:grid;place-items:center;font-size:27px;box-shadow:0 5px 14px #26334a12}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--muted);font-weight:700;font-size:.9rem}
+.card{background:var(--paper);border:1px solid #e7edf5;border-radius:26px;box-shadow:0 15px 45px #34445d12;padding:clamp(20px,4vw,38px)}
+.center{text-align:center}
+.eyebrow{color:var(--blue);font-size:.8rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin:12px 0;color:#26334a}
+h2{font-size:1.45rem;margin:8px 0 12px}
+p{color:var(--muted);line-height:1.6}
+.hero-art{font-size:clamp(3.5rem,10vw,6rem);margin:15px 0}
+.namebox{max-width:380px;margin:22px auto 0;text-align:left}
+label{font-weight:800;font-size:.9rem}
+input{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;margin-top:8px;outline:none}
+input:focus{border-color:var(--blue)}
+.primary{border:0;background:var(--blue);color:#fff;font-weight:900;padding:14px 24px;border-radius:15px;box-shadow:0 5px 0 #3265bd;margin-top:18px;transition:.15s}
+.primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #3265bd}
+.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;padding:11px 17px;border-radius:13px}
+.hidden{display:none!important}
+.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px;font-weight:900}
+.progress{height:12px;background:#edf1f7;border-radius:99px;overflow:hidden;margin-bottom:25px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#69b6ed,#6ac99b);border-radius:99px;transition:width .3s}
+.question-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.tag{background:#fff4d3;color:#8a6411;padding:8px 12px;border-radius:99px;font-weight:900;font-size:.83rem}
+.story-icon{font-size:3.1rem;background:#f3f7ff;border-radius:20px;width:82px;height:82px;display:grid;place-items:center;margin:0 auto 15px}
+.question{text-align:center;font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.5;font-weight:800;margin:0 auto 22px;max-width:700px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:650px;margin:0 auto}
+.answer{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px;font-size:1.15rem;font-weight:900;color:var(--ink);transition:.15s}
+.answer:hover:not(:disabled){border-color:#8bb0f3;background:#f7faff;transform:translateY(-2px)}
+.answer.correct{border-color:var(--green);background:#e9f8f1;color:#18764f}
+.answer.wrong{border-color:var(--red);background:#fff0f0;color:#a83d3d}
+.answer:disabled{cursor:default}
+.feedback{margin:20px auto 0;max-width:650px;padding:15px 18px;border-radius:15px;line-height:1.5;font-weight:700}
+.feedback.good{background:#eaf8f1;color:#176d4b}
+.feedback.bad{background:#fff2e9;color:#8a4b22}
+.feedback small{display:block;font-weight:600;margin-top:5px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+.stat{background:#f5f8ff;border-radius:16px;padding:14px}
+.stat strong{display:block;font-size:1.6rem}
+.stat span{color:var(--muted);font-size:.82rem;font-weight:700}
+.rank-list{max-width:520px;margin:20px auto;text-align:left}
+.rank-row{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);gap:12px}
+.note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:20px}
+@media(max-width:560px){body{padding:12px}.top{align-items:flex-start}.brand{font-size:1rem}.pill{font-size:.78rem;padding:8px 10px}.answers{grid-template-columns:1fr}.answer{padding:14px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="logo">✏️</div><div>MISSÃO<br>MULTIPLICAÇÃO</div></div>
+    <div class="pill">📚 3º ano • Matemática</div>
+  </header>
+
+  <main>
+    <section id="start" class="card center">
+      <div class="eyebrow">Aprender brincando</div>
+      <div class="hero-art">🧮 ✨ 📚</div>
+      <h1>Detetives da Multiplicação!</h1>
+      <p>Leia cada situação-problema, pense com atenção e descubra a resposta. São 20 desafios para você resolver!</p>
+      <div class="namebox">
+        <label for="student">Nome do aluno</label>
+        <input id="student" maxlength="24" placeholder="Digite seu nome" autocomplete="off">
+      </div>
+      <button class="primary" id="startBtn">Começar missão 🚀</button>
+      <div class="note">Cada questão vale 1 ponto. Boa sorte!</div>
+    </section>
+
+    <section id="game" class="card hidden">
+      <div class="progress-head"><span id="counter">Questão 1 de 20</span><span id="scoreLive">⭐ 0 pontos</span></div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="question-meta"><span class="tag">DESAFIO MATEMÁTICO</span><span class="tag" id="topic">Multiplicação</span></div>
+      <div class="story-icon" id="icon">🍎</div>
+      <p class="question" id="question"></p>
+      <div class="answers" id="answers"></div>
+      <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+      <div class="actions"><button class="primary hidden" id="nextBtn">Próxima questão ➜</button></div>
+    </section>
+
+    <section id="result" class="card center hidden">
+      <div class="eyebrow">Missão concluída!</div>
+      <div class="hero-art" id="resultEmoji">🏆</div>
+      <h1 id="resultTitle">Muito bem!</h1>
+      <p id="resultText"></p>
+      <div class="stats">
+        <div class="stat"><strong id="finalScore">0/20</strong><span>PONTOS</span></div>
+        <div class="stat"><strong id="finalRate">0%</strong><span>APROVEITAMENTO</span></div>
+        <div class="stat"><strong id="finalMiss">0</strong><span>PARA REVISAR</span></div>
+      </div>
+      <h2>🏅 Quadro de campeões</h2>
+      <div class="rank-list" id="ranking"></div>
+      <div class="actions">
+        <button class="primary" id="againBtn">Jogar novamente 🔄</button>
+        <button class="secondary" id="homeBtn">Voltar ao início</button>
+      </div>
+      <div class="note">O quadro de campeões fica salvo neste navegador e neste dispositivo.</div>
+    </section>
+  </main>
+</div>
+<script>
+const questions = [
+ {icon:"🍎",text:"Lia organizou 4 sacolas com 5 maçãs em cada uma. Quantas maçãs ela organizou ao todo?",a:20,opts:[15,20,25,9],why:"São 4 grupos de 5 maçãs: 4 × 5 = 20."},
+ {icon:"✏️",text:"A professora comprou 6 caixas com 8 lápis em cada caixa. Quantos lápis ela comprou?",a:48,opts:[42,54,48,14],why:"São 6 grupos de 8 lápis: 6 × 8 = 48."},
+ {icon:"🧸",text:"Uma loja colocou 4 brinquedos em cada uma das 7 prateleiras. Quantos brinquedos foram organizados?",a:28,opts:[24,32,11,28],why:"São 7 grupos de 4 brinquedos: 7 × 4 = 28."},
+ {icon:"🧒",text:"Na escola há 5 turmas com 9 alunos em cada turma. Quantos alunos há nessas turmas?",a:45,opts:[40,45,50,14],why:"São 5 grupos de 9 alunos: 5 × 9 = 45."},
+ {icon:"🥚",text:"Uma granja colocou 8 ovos em cada embalagem. Se preparou 6 embalagens, quantos ovos foram colocados?",a:48,opts:[42,54,48,14],why:"São 6 embalagens com 8 ovos: 6 × 8 = 48."},
+ {icon:"🌷",text:"No jardim, Pedro plantou 3 fileiras com 7 flores em cada uma. Quantas flores ele plantou?",a:21,opts:[10,18,24,21],why:"São 3 fileiras de 7 flores: 3 × 7 = 21."},
+ {icon:"📚",text:"Cada caixa da biblioteca guarda 9 livros. Quantos livros cabem em 4 caixas iguais?",a:36,opts:[32,36,45,13],why:"São 4 grupos de 9 livros: 4 × 9 = 36."},
+ {icon:"🍪",text:"Dona Ana colocou 6 biscoitos em cada prato. Ela preparou 5 pratos. Quantos biscoitos colocou?",a:30,opts:[25,35,11,30],why:"São 5 pratos com 6 biscoitos: 5 × 6 = 30."},
+];
+questions.push(
+ {icon:"⚽",text:"Cada time precisa de 11 jogadores. Quantos jogadores são necessários para formar 3 times?",a:33,opts:[22,30,33,36],why:"São 3 grupos de 11 jogadores: 3 × 11 = 33."},
+ {icon:"🚌",text:"Um ônibus escolar faz 4 viagens levando 12 crianças em cada viagem. Quantas crianças ele transporta ao todo?",a:48,opts:[16,36,48,52],why:"São 4 grupos de 12 crianças: 4 × 12 = 48."},
+ {icon:"🎈",text:"Para uma festa, foram amarrados 7 balões em cada mesa. Há 8 mesas. Quantos balões foram usados?",a:56,opts:[48,54,56,64],why:"São 8 grupos de 7 balões: 8 × 7 = 56."},
+ {icon:"🥕",text:"O coelho come 3 cenouras por dia. Quantas cenouras ele comerá em 9 dias?",a:27,opts:[21,24,27,36],why:"São 9 dias com 3 cenouras por dia: 9 × 3 = 27."},
+ {icon:"🪑",text:"No salão há 6 fileiras com 6 cadeiras em cada uma. Quantas cadeiras há no salão?",a:36,opts:[30,32,36,42],why:"São 6 fileiras de 6 cadeiras: 6 × 6 = 36."},
+ {icon:"🍊",text:"Uma fruteira recebeu 8 caixas com 5 laranjas em cada caixa. Quantas laranjas recebeu?",a:40,opts:[35,40,45,13],why:"São 8 grupos de 5 laranjas: 8 × 5 = 40."},
+ {icon:"🖍️",text:"Cada aluno ganhou 4 giz de cera. Se 9 alunos receberam o mesmo conjunto, quantos giz de cera foram distribuídos?",a:36,opts:[32,36,40,13],why:"São 9 grupos de 4 giz de cera: 9 × 4 = 36."},
+ {icon:"🐟",text:"Em cada aquário há 7 peixinhos. Quantos peixinhos há em 5 aquários iguais?",a:35,opts:[30,32,35,40],why:"São 5 grupos de 7 peixinhos: 5 × 7 = 35."},
+ {icon:"🍕",text:"Uma pizzaria preparou 9 caixas com 4 pedaços de pizza em cada uma. Quantos pedaços foram colocados nas caixas?",a:36,opts:[32,36,40,45],why:"São 9 grupos de 4 pedaços: 9 × 4 = 36."},
+ {icon:"🎁",text:"Cada pacote de lembrancinhas tem 8 adesivos. Quantos adesivos há em 7 pacotes?",a:56,opts:[48,54,56,64],why:"São 7 grupos de 8 adesivos: 7 × 8 = 56."},
+ {icon:"🚲",text:"Uma oficina consertou 6 bicicletas por dia durante 8 dias. Quantas bicicletas foram consertadas nesse período?",a:48,opts:[42,46,48,56],why:"São 8 dias com 6 bicicletas por dia: 8 × 6 = 48."},
+ {icon:"🌟",text:"Cada criança fez 9 estrelas de papel. Se 9 crianças participaram, quantas estrelas fizeram ao todo?",a:81,opts:[72,79,81,90],why:"São 9 grupos de 9 estrelas: 9 × 9 = 81."}
+);
+
+let index=0,score=0,missed=0,studentName="Aluno",answered=false;
+const $=id=>document.getElementById(id);
+function show(id){["start","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function start(){studentName=$("student").value.trim()||"Aluno";index=0;score=0;missed=0;show("game");render();}
+function render(){
+ answered=false;
+ const q=questions[index];
+ $("counter").textContent=`Questão ${index+1} de ${questions.length}`;
+ $("scoreLive").textContent=`⭐ ${score} ${score===1?"ponto":"pontos"}`;
+ $("bar").style.width=`${index/questions.length*100}%`;
+ $("icon").textContent=q.icon;$("question").textContent=q.text;
+ $("feedback").className="feedback hidden";$("feedback").textContent="";
+ $("nextBtn").classList.add("hidden");
+ $("answers").innerHTML="";
+ const options=[...q.opts].sort(()=>Math.random()-.5);
+ options.forEach(n=>{
+  const b=document.createElement("button");b.className="answer";b.textContent=n;b.addEventListener("click",()=>choose(b,n));$("answers").appendChild(b);
+ });
+}
+function choose(btn,value){
+ if(answered)return;answered=true;
+ const q=questions[index];const buttons=[...$("answers").children];
+ buttons.forEach(b=>{b.disabled=true;if(Number(b.textContent)===q.a)b.classList.add("correct");});
+ const fb=$("feedback");fb.classList.remove("hidden");
+ if(value===q.a){score++;fb.className="feedback good";fb.innerHTML="🎉 Muito bem! Você acertou!<small>"+q.why+"</small>";}
+ else{missed++;btn.classList.add("wrong");fb.className="feedback bad";fb.innerHTML="Quase lá! A resposta correta é <strong>"+q.a+"</strong>.<small>"+q.why+"</small>";}
+ $("scoreLive").textContent=`⭐ ${score} ${score===1?"ponto":"pontos"}`;
+ $("nextBtn").textContent=index===questions.length-1?"Ver resultado 🏆":"Próxima questão ➜";
+ $("nextBtn").classList.remove("hidden");
+}
+function next(){if(!answered)return;index++;if(index<questions.length)render();else finish();}
+function getRanks(){try{return JSON.parse(localStorage.getItem("missaoMultiplicacaoRanks")||"[]")}catch(e){return[]}}
+function finish(){
+ $("bar").style.width="100%";show("result");
+ const rate=Math.round(score/questions.length*100);
+ $("finalScore").textContent=`${score}/20`;$("finalRate").textContent=rate+"%";$("finalMiss").textContent=missed;
+ $("resultEmoji").textContent=rate>=90?"🏆":rate>=70?"🥇":rate>=50?"🌟":"💪";
+ $("resultTitle").textContent=rate>=90?"Incrível, detetive!":rate>=70?"Muito bem!":rate>=50?"Bom trabalho!":"Continue praticando!";
+ $("resultText").textContent=`${studentName}, você acertou ${score} de 20 situações-problema. ${rate>=70?"Parabéns pelo esforço!":"Treinar é o caminho para aprender cada vez mais!"}`;
+ const ranks=getRanks();ranks.push({name:studentName,score,date:new Date().toLocaleDateString("pt-BR")});ranks.sort((a,b)=>b.score-a.score);ranks.splice(10);try{localStorage.setItem("missaoMultiplicacaoRanks",JSON.stringify(ranks))}catch(e){}
+ $("ranking").innerHTML=ranks.map((r,i)=>`<div class="rank-row"><span>${["🥇","🥈","🥉"][i]||"⭐"} ${escapeHtml(r.name)} <small>(${r.date})</small></span><strong>${r.score}/20</strong></div>`).join("");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("startBtn").addEventListener("click",start);$("nextBtn").addEventListener("click",next);
+$("againBtn").addEventListener("click",start);$("homeBtn").addEventListener("click",()=>show("start"));
+$("student").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+</script>
+</body>
+</html>
